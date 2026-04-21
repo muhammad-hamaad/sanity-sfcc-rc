@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <custom-type type-id="sanityProductFeedLastSyncInfo">
+        <display-name xml:lang="x-default">Sanity Product Feed Last Sync Info</display-name>
+        <description xml:lang="x-default">Custom Object to store Product feed's last sync date-time in ISO format</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="lastSyncObjectKey">
+            <display-name xml:lang="x-default">Last Sync Object Key</display-name>
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="sanityProductFeedLastSyncDateTime">
+                <display-name xml:lang="x-default">sanityProductFeedLastSyncDateTime</display-name>
+                <description xml:lang="x-default">Stores the date and time ISO String of the feed’s last successful synchronization.</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Custom">
+                <display-name xml:lang="x-default">Custom</display-name>
+                <attribute attribute-id="lastSyncObjectKey"/>
+                <attribute attribute-id="sanityProductFeedLastSyncDateTime"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+</metadata>

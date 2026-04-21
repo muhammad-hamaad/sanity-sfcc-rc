@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
+
+    <job job-id="FULL_Sanity_Export_Categories_and_Products">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_categories_to_sanity_en_us" type="custom.SanityCategorySync" enforce-restart="false">
+                <description>Synchronizes SFCC category data (en_US locale) with Sanity CMS, ensuring category structure, and content remain consistent across systems.</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">en_US</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">false</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_categories_to_sanity_fr" type="custom.SanityCategorySync" enforce-restart="false">
+                <description>Synchronizes SFCC category data (FR locale) to Sanity CMS and send localized attributes if it's not the 1st job step</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">fr</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">true</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_products_to_sanity_en_us" type="custom.SanityProductSync" enforce-restart="false">
+                <description>Synchronizes product data from SFCC to Sanity CMS for the en_US locale, ensuring product content, attributes, and metadata remain consistent across systems.</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">en_US</parameter>
+                    <parameter name="includeMasterProductsOutOfStock">true</parameter>
+                    <parameter name="ingestionStrategy">FULL</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">false</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_products_to_sanity_fr" type="custom.SanityProductSync" enforce-restart="false">
+                <description>Synchronizes product data from SFCC to Sanity CMS for the FR locale, ensuring product content, attributes, and metadata remain consistent across systems.</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">fr</parameter>
+                    <parameter name="includeMasterProductsOutOfStock">true</parameter>
+                    <parameter name="ingestionStrategy">FULL</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">true</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-02-19Z</date>
+                <time>19:52:00.000Z</time>
+                <rules>
+                    <on-exit status="ERROR">
+                        <retry>
+                            <interval>1m</interval>
+                            <max-retries>1</max-retries>
+                        </retry>
+                    </on-exit>
+                </rules>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="DELTA_Sanity_Export_Categories_and_Products">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_categories_to_sanity_en_us" type="custom.SanityCategorySync" enforce-restart="false">
+                <description>Synchronizes SFCC category data (en_US locale) with Sanity CMS, ensuring category structure, and content remain consistent across systems.</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">en_US</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">false</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_categories_to_sanity_fr" type="custom.SanityCategorySync" enforce-restart="false">
+                <description>Synchronizes SFCC category data (FR locale) to Sanity CMS and send localized attributes if it's not the 1st job step</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">fr</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">true</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_products_to_sanity_en_us" type="custom.SanityProductSync" enforce-restart="false">
+                <description>Synchronizes product data from SFCC to Sanity CMS for the en_US locale, ensuring product content, attributes, and metadata remain consistent across systems.</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">en_US</parameter>
+                    <parameter name="includeMasterProductsOutOfStock">true</parameter>
+                    <parameter name="ingestionStrategy">DELTA</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">false</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="export_products_to_sanity_fr" type="custom.SanityProductSync" enforce-restart="false">
+                <description>Synchronizes product data from SFCC to Sanity CMS for the FR locale, ensuring product content, attributes, and metadata remain consistent across systems.</description>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="locale">fr</parameter>
+                    <parameter name="includeMasterProductsOutOfStock">true</parameter>
+                    <parameter name="ingestionStrategy">DELTA</parameter>
+                    <parameter name="sendLocalizedAttributesOnly">true</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-02-19Z</date>
+                <time>19:52:00.000Z</time>
+                <rules>
+                    <on-exit status="ERROR">
+                        <retry>
+                            <interval>1m</interval>
+                            <max-retries>1</max-retries>
+                        </retry>
+                    </on-exit>
+                </rules>
+            </run-once>
+        </triggers>
+    </job>
+</jobs>

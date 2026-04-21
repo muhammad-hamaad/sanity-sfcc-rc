@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+	<type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="isSanityIntegrationEnabled">
+                <display-name xml:lang="x-default">Is Sanity Integration Enabled</display-name>
+                <description xml:lang="x-default">Flag to enable/disable the Sanity's SFCC integration.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaSanityBaseUrl">
+                <display-name xml:lang="x-default">PWA Sanity Base URL</display-name>
+                <description xml:lang="x-default">PWA Storefront base URL which will be use to create the Product/Category Page URL</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sanityApiHostUrl">
+                <display-name xml:lang="x-default">Sanity API Host URL</display-name>
+                <description xml:lang="x-default">Preference to hold the sanity API host URL</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>api.sanity.io</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="sanityApiQueryParams">
+                <display-name xml:lang="x-default">Sanity API Query Parameters</display-name>
+                <description xml:lang="x-default">A custom setting that stores the Sanity API URL query parameters for reuse and configuration.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>returnIds=true&amp;autoGenerateArrayKeys=true&amp;visibility=deferred&amp;tag=sanity.sfcc</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="sanityBearerToken">
+                <display-name xml:lang="x-default">Sanity Bearer Token</display-name>
+                <description xml:lang="x-default">Will hold the generated token for backend service calls to send the data to sanity</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sanityDataset">
+                <display-name xml:lang="x-default">Sanity Dataset</display-name>
+                <description xml:lang="x-default">To differentiate to which Sanity dataset we are sending data to i.e., Development, Staging, Production</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sanityProjectId">
+                <display-name xml:lang="x-default">Sanity Project ID</display-name>
+                <description xml:lang="x-default">Sanity project ID from Sanity admin dashboard</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sanityVersion">
+                <display-name xml:lang="x-default">Sanity Version</display-name>
+                <description xml:lang="x-default">Current Sanity Content Lake's version</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sfccToSanityCategoryAttributeMappings">
+                <display-name xml:lang="x-default">SFCC To Sanity Category Attribute Mappings</display-name>
+                <description xml:lang="x-default">Configuration object responsible for maintaining the mapping of all attributes transmitted from SFCC to Sanity. This design enables extensibility by allowing clients to introduce additional attributes through configuration updates rather than code modifications.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sfccToSanityProductAttributeMappings">
+                <display-name xml:lang="x-default">SFCC To Sanity Product Attribute Mappings</display-name>
+                <description xml:lang="x-default">Configuration object responsible for maintaining the mapping of all attributes transmitted from SFCC to Sanity. This design enables extensibility by allowing clients to introduce additional attributes through configuration updates rather than code modifications.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="siteBaseUrlForImages">
+                <display-name xml:lang="x-default">Site Base URL For Images</display-name>
+                <description xml:lang="x-default">Base URL for the SFCC instance</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="isExternalImage">
+                <display-name xml:lang="x-default">Use External Image</display-name>
+                <description xml:lang="x-default">When enabled, product images will be have URL referring to the an external source as per settings in the catalog</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Sanity">
+                <display-name xml:lang="x-default">Sanity</display-name>
+                <attribute attribute-id="isSanityIntegrationEnabled"/>
+                <attribute attribute-id="sanityProjectId"/>
+                <attribute attribute-id="sanityApiHostUrl"/>
+                <attribute attribute-id="sanityVersion"/>
+                <attribute attribute-id="sanityDataset"/>
+                <attribute attribute-id="sanityApiQueryParams"/>
+                <attribute attribute-id="sanityBearerToken"/>
+                <attribute attribute-id="isExternalImage"/>
+                <attribute attribute-id="siteBaseUrlForImages"/>
+                <attribute attribute-id="pwaSanityBaseUrl"/>
+                <attribute attribute-id="sfccToSanityCategoryAttributeMappings"/>
+                <attribute attribute-id="sfccToSanityProductAttributeMappings"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+</metadata>
