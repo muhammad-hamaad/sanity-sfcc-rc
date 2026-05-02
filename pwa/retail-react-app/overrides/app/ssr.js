@@ -496,7 +496,12 @@ const {handler} = runtime.createHandler(options, (app) => {
             })
 
             let destination = redirectTo || '/'
-            if (!destination.startsWith('/') || destination.startsWith('/api/preview')) {
+            if (
+                !destination.startsWith('/') ||
+                destination.startsWith('//') ||
+                destination.startsWith('/\\') ||
+                destination.startsWith('/api/preview')
+            ) {
                 destination = '/'
             }
             res.redirect(307, destination)
