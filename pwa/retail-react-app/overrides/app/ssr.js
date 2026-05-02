@@ -18,6 +18,8 @@ import {getConfig} from '@salesforce/pwa-kit-runtime/utils/ssr-config'
 import {getAppOrigin} from '@salesforce/pwa-kit-react-sdk/utils/url'
 import {validatePreviewUrl} from '@sanity/preview-url-secret'
 import {createPreviewClient, createPublishedClient} from './sanity/lib/server'
+import {NAMED_QUERIES, isValidQueryName} from './sanity/lib/named-queries'
+import {validateParams} from './sanity/lib/named-query-params'
 
 const config = getConfig()
 
@@ -540,9 +542,21 @@ const {handler} = runtime.createHandler(options, (app) => {
         next()
     })
 
-    app.post('/api/sanity/query', express.json(), async (req, res) => {
+    // Sanity proxy — named-query allow-list ONLY.
+    // Clients reference a query by name (`/api/sanity/query/<name>`) and send
+    // typed params; raw GROQ from clients is never accepted. To register a new
+    // query, see `./sanity/lib/named-queries.js` and `./sanity/lib/named-query-params.js`.
+    app.post('/api/sanity/query/:name', express.json({limit: '8kb'}), async (req, res) => {
         try {
-            const {query, params} = req.body
+            const {name} = req.params
+            if (!isValidQueryName(name)) {
+                return res.status(404).json({error: 'Unknown query'})
+            }
+            const params = validateParams(name, req.body && req.body.params)
+            if (!params) {
+                return res.status(400).json({error: 'Invalid params'})
+            }
+            const query = NAMED_QUERIES[name]
             const client = res.locals.isPreview
                 ? createPreviewClient(res.locals.sanityPreviewToken, res.locals.previewPerspective)
                 : createPublishedClient()
