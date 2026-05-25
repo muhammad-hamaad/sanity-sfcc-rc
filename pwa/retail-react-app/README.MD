@@ -55,6 +55,7 @@ The server wiring in [`overrides/app/ssr.js`](./overrides/app/ssr.js) adds three
 | `SANITY_STUDIO_API_VERSION` | Sanity API version date string, e.g. `2025-05-30` |
 | `SANITY_INTEGRATION_ENABLED` | Feature flag — set to `false` to disable all Sanity rendering |
 | `SANITY_API_READ_TOKEN` | Server-only viewer token for preview/draft mode — never expose to the browser |
+| `SANITY_PREVIEW_COOKIE_JS_READABLE` | Optional. When set to `true`, the `__sanity_preview` cookie is issued with `httpOnly: false` so the floating `DraftModeIndicator` banner can render outside the Studio iframe. Intended for **staging/dev only** — set via MRT Environment Settings. **Never enable in production:** doing so re-introduces BLOCKER-6 (a session-elevating cookie readable from JS). When unset, the cookie is `httpOnly` and the in-page banner self-suppresses — editors use the Sanity Presentation tool's own UI. |
 
 > **Preview mode needs cookies.** Preview relies on the `__sanity_preview` cookie being set and read server-side. Locally, set `localAllowCookies: true` in the `options` object in `ssr.js`. On Managed Runtime, enable the equivalent cookie-handling setting in the dashboard for your environment, otherwise MRT will strip the cookie and preview will not work.
 
