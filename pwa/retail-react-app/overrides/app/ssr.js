@@ -74,7 +74,7 @@ const options = {
     // HYBRID PROXY REQUIREMENT:
     // - Hybrid Proxy requires this to be 'true' for SFCC session management to work properly
     // - Only enable Hybrid Proxy in development environments, never in production
-    localAllowCookies: true,
+    localAllowCookies: false,
 
     // Hybrid Proxy configuration for local development and MRT to ODS connection testing.
     //
@@ -490,15 +490,27 @@ const {handler} = runtime.createHandler(options, (app) => {
 
             const perspective = studioPreviewPerspective || 'drafts'
             const signedToken = createSignedPreviewToken(perspective, sanitySigningKey)
+            // __sanity_preview elevates the request to the privileged Sanity client.
+            // Default: httpOnly so JS in the page can never read the signed token (BLOCKER-6).
+            // MRT env override: set SANITY_PREVIEW_COOKIE_JS_READABLE=true in non-prod
+            // environment settings if editors need the DraftModeIndicator banner there.
+            // Do NOT enable in production.
+            const cookieJsReadable = process.env.SANITY_PREVIEW_COOKIE_JS_READABLE === 'true'
             res.cookie('__sanity_preview', signedToken, {
-                httpOnly: false,
-                sameSite: 'none',
+                httpOnly: !cookieJsReadable,
+                sameSite: 'none', // required: Studio embeds storefront in iframe
                 secure: true,
-                path: '/'
+                path: '/',
+                maxAge: 60 * 60 * 1000 // 1 hour
             })
 
             let destination = redirectTo || '/'
-            if (!destination.startsWith('/') || destination.startsWith('/api/preview')) {
+            if (
+                !destination.startsWith('/') ||
+                destination.startsWith('//') ||
+                destination.startsWith('/\\') ||
+                destination.startsWith('/api/preview')
+            ) {
                 destination = '/'
             }
             res.redirect(307, destination)
@@ -513,7 +525,8 @@ const {handler} = runtime.createHandler(options, (app) => {
         res.clearCookie('__sanity_preview', {
             path: '/',
             sameSite: 'none',
-            secure: true
+            secure: true,
+            httpOnly: process.env.SANITY_PREVIEW_COOKIE_JS_READABLE !== 'true'
         })
         res.redirect(307, '/')
     })
